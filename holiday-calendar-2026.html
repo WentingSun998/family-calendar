@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✈️ Family Holiday Calendar 2026–2027</title>
+<style>
+:root {
+  --d1-bg:#EDE9FE; --d1-tc:#5B21B6;
+  --d4-bg:#FEF3C7; --d4-tc:#92400E;
+  --d7-bg:#FFEDD5; --d7-tc:#9A3412;
+  --d14-bg:#DCFCE7; --d14-tc:#166534;
+  --d1-pub:#F5F3FF; --d4-pub:#FFFBEB; --d7-pub:#FFF7ED; --d14-pub:#F0FDF4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;
+  background:#F0EBFF; min-height:100vh; padding:16px 16px 48px;
+}
+
+/* ── LANG SWITCH ── */
+.lang-switch{
+  position:fixed;top:14px;right:16px;z-index:1000;
+  background:#fff;border:1.5px solid #DDD6FE;border-radius:20px;
+  padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;
+  box-shadow:0 2px 8px rgba(124,58,237,.18);color:#6D28D9;
+  transition:all .15s;
+}
+.lang-switch:hover{background:#EDE9FE;transform:translateY(-1px);}
+
+/* ── HEADER ── */
+.header{text-align:center;padding:24px 16px 18px;position:relative;overflow:hidden;}
+.deco{position:absolute;font-size:52px;opacity:.1;pointer-events:none;user-select:none;}
+.d1{top:-4px;left:4%;transform:rotate(-18deg);}
+.d2{top:0;right:4%;transform:rotate(14deg);}
+.d3{bottom:0;left:18%;font-size:34px;}
+.d4{bottom:0;right:18%;font-size:34px;}
+.badge{
+  display:inline-block;background:linear-gradient(135deg,#7C3AED,#EC4899);
+  color:#fff;padding:3px 14px;border-radius:20px;font-size:11px;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px;
+}
+.header h1{font-size:24px;font-weight:900;color:#1E1B4B;line-height:1.3;}
+.header h1 em{font-style:normal;color:#7C3AED;}
+.header p{color:#6B7280;font-size:13px;margin-top:5px;}
+
+/* ── CARDS ── */
+.panel{background:#fff;border-radius:14px;padding:16px 18px;
+  margin-bottom:12px;box-shadow:0 3px 16px rgba(109,40,217,.1);}
+
+/* ── FILTER CHIPS ── */
+.flabel{font-size:10px;font-weight:700;color:#9CA3AF;
+  letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;}
+.frow{margin-bottom:12px;}
+.frow:last-child{margin-bottom:0;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.chip{
+  display:inline-flex;align-items:center;gap:4px;padding:5px 12px;
+  border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
+  background:#F1F5F9;color:#64748B;user-select:none;
+  transition:all .15s;border:none;outline:none;
+}
+.chip:hover{transform:translateY(-1px);}
+.chip.on{color:#fff;}
+.chip-reset{font-size:11px;background:#EDE9FE;color:#6D28D9;}
+.chip-reset.on{background:#6D28D9;color:#fff;}
+
+/* ── TOGGLE ── */
+.toggle-row{display:flex;align-items:center;gap:9px;}
+.tog{position:relative;width:42px;height:22px;flex-shrink:0;}
+.tog input{opacity:0;width:0;height:0;}
+.slot{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:#D1D5DB;border-radius:22px;cursor:pointer;transition:.2s;
+}
+.slot:before{
+  content:'';position:absolute;width:16px;height:16px;
+  left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;
+}
+.tog input:checked+.slot{background:#7C3AED;}
+.tog input:checked+.slot:before{transform:translateX(20px);}
+.tog-lbl{font-size:13px;font-weight:600;color:#374151;}
+
+/* ── LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;}
+.lgitem{display:flex;align-items:center;gap:5px;font-size:12px;color:#374151;}
+.lgdot{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
+.lgsep{width:1px;height:14px;background:#E5E7EB;margin:0 4px;}
+
+/* ── TIMELINE WRAPPER ── */
+.tl-wrap{overflow-x:auto;border-radius:12px;max-width:100%;
+  -webkit-overflow-scrolling:touch;}
+.tl-hint{font-size:11px;color:#9CA3AF;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+
+/* ── TIMELINE TABLE ── */
+.tl{
+  border-collapse:collapse;
+  font-size:11px;
+  min-width:800px;
+}
+.tl th, .tl td{
+  border:1px solid #E5E7EB;
+  white-space:nowrap;
+  vertical-align:top;
+}
+
+/* Month header row */
+.tl .th-month{
+  background:#7C3AED;color:#fff;
+  text-align:center;font-size:11px;font-weight:700;
+  padding:5px 4px;letter-spacing:.5px;
+  white-space:nowrap;
+}
+.tl .th-month.alt{background:#5B21B6;}
+
+/* Week header row */
+.tl .th-week{
+  background:#F5F3FF;color:#4C1D95;
+  text-align:center;font-weight:700;font-size:10px;
+  padding:4px 6px;min-width:82px;
+  line-height:1.4;
+}
+.th-week .wk-dates{font-weight:400;color:#7C3AED;font-size:9px;}
+
+/* Market label column */
+.tl .td-market{
+  background:#fff;color:#1F2937;font-weight:700;font-size:12px;
+  padding:8px 10px;
+  position:sticky;left:0;z-index:5;
+  min-width:100px;max-width:110px;
+  white-space:nowrap;text-align:left;
+  border-right:2px solid #D1D5DB;
+}
+.tl .th-corner{
+  background:#7C3AED;
+  position:sticky;left:0;z-index:10;
+  border-right:2px solid #5B21B6;
+  min-width:100px;
+}
+.tl .th-corner-wk{
+  background:#F5F3FF;
+  position:sticky;left:0;z-index:10;
+  border-right:2px solid #D1D5DB;
+}
+
+/* Empty cell */
+.tl .td-empty{
+  background:#FAFAFA;text-align:center;color:#D1D5DB;
+  font-size:10px;vertical-align:middle;padding:4px 2px;
+}
+
+/* Holiday cell */
+.tl .td-hol{
+  vertical-align:top;padding:5px 7px;
+  cursor:default;
+  transition:filter .15s;
+}
+.tl .td-hol:hover{filter:brightness(.93);}
+.hol-name{
+  font-weight:700;font-size:11px;
+  line-height:1.35;white-space:normal;
+  word-break:break-word;
+  max-width:200px;
+}
+.hol-badge{
+  display:inline-block;margin-top:4px;
+  padding:1px 6px;border-radius:8px;
+  font-size:10px;font-weight:800;
+  white-space:nowrap;
+}
+
+/* Duration backgrounds – school (solid) */
+.sch-d1 {background:var(--d1-bg);}  .sch-d1 .hol-name{color:var(--d1-tc);}  .sch-d1 .hol-badge{background:var(--d1-tc);color:#fff;}
+.sch-d4 {background:var(--d4-bg);}  .sch-d4 .hol-name{color:var(--d4-tc);}  .sch-d4 .hol-badge{background:var(--d4-tc);color:#fff;}
+.sch-d7 {background:var(--d7-bg);}  .sch-d7 .hol-name{color:var(--d7-tc);}  .sch-d7 .hol-badge{background:var(--d7-tc);color:#fff;}
+.sch-d14{background:var(--d14-bg);} .sch-d14 .hol-name{color:var(--d14-tc);} .sch-d14 .hol-badge{background:var(--d14-tc);color:#fff;}
+
+/* Duration backgrounds – public (muted) */
+.pub-d1 {background:var(--d1-pub);}  .pub-d1 .hol-name{color:#7C3AED;opacity:.8;}  .pub-d1 .hol-badge{background:#DDD6FE;color:var(--d1-tc);}
+.pub-d4 {background:var(--d4-pub);}  .pub-d4 .hol-name{color:#B45309;opacity:.8;}  .pub-d4 .hol-badge{background:#FDE68A;color:var(--d4-tc);}
+.pub-d7 {background:var(--d7-pub);}  .pub-d7 .hol-name{color:#C2410C;opacity:.8;}  .pub-d7 .hol-badge{background:#FED7AA;color:var(--d7-tc);}
+.pub-d14{background:var(--d14-pub);} .pub-d14 .hol-name{color:#15803D;opacity:.8;} .pub-d14 .hol-badge{background:#BBF7D0;color:var(--d14-tc);}
+
+/* ── DETAIL CARDS ── */
+.sec-title{
+  font-size:15px;font-weight:800;color:#1E1B4B;
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.count-pill{
+  background:#EDE9FE;color:#6D28D9;
+  padding:1px 9px;border-radius:10px;font-size:11px;font-weight:700;
+}
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:10px;margin-bottom:18px;
+}
+.card{
+  background:#fff;border-radius:12px;padding:13px 14px;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);
+  border-left:4px solid;transition:transform .15s;
+}
+.card:hover{transform:translateY(-2px);}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.mkt-tag{display:flex;align-items:center;gap:5px;}
+.mkt-flag{font-size:16px;}
+.mkt-nm{font-size:11px;font-weight:700;color:#9CA3AF;}
+.dur-chip{padding:2px 9px;border-radius:9px;font-size:11px;font-weight:800;white-space:nowrap;}
+.dc-1 {background:var(--d1-bg);color:var(--d1-tc);}
+.dc-4 {background:var(--d4-bg);color:var(--d4-tc);}
+.dc-7 {background:var(--d7-bg);color:var(--d7-tc);}
+.dc-14{background:var(--d14-bg);color:var(--d14-tc);}
+.card-name{font-size:14px;font-weight:800;color:#111827;line-height:1.35;}
+.card-date{font-size:12px;color:#9CA3AF;margin-top:3px;}
+.card-note{font-size:11px;color:#64748B;margin-top:4px;line-height:1.4;}
+.card-note a{color:#5B21B6;}
+.ct-status{background:#FEF3C7;color:#92400E;}
+.card-type{
+  display:inline-block;margin-top:7px;
+  padding:2px 8px;border-radius:7px;font-size:10px;font-weight:700;
+}
+.ct-sch{background:#DBEAFE;color:#1D4ED8;}
+.ct-pub{background:#FEF3C7;color:#92400E;}
+.ct-both{background:#FCE7F3;color:#9D174D;}
+
+/* Empty state */
+.empty{text-align:center;padding:40px 20px;color:#D1D5DB;}
+.empty-icon{font-size:40px;margin-bottom:8px;}
+
+/* ── PENDING (not-yet-published) ── */
+.pending-card{
+  background:#FFFBEB;border-radius:12px;padding:13px 14px;
+  border:1.5px dashed #FBBF24;
+}
+.pending-card .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.pending-card .card-name{font-size:14px;font-weight:800;color:#92400E;line-height:1.35;}
+.pending-card .card-note{font-size:11px;color:#B45309;margin-top:5px;line-height:1.5;}
+.pending-badge{
+  display:inline-block;margin-top:7px;
+  padding:2px 8px;border-radius:7px;font-size:10px;font-weight:700;
+  background:#FDE68A;color:#92400E;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{height:5px;width:5px;}
+::-webkit-scrollbar-track{background:#F1F5F9;border-radius:3px;}
+::-webkit-scrollbar-thumb{background:#C4B5FD;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- LANG SWITCH -->
+<button class="lang-switch" id="lang-btn" onclick="toggleLang()">中文</button>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="deco d1">✈️</div><div class="deco d2">⭐</div>
+  <div class="deco d3">🏖️</div><div class="deco d4">🎒</div>
+  <div class="badge" id="hdr-badge">Trip.com Family · 2026–2027</div>
+  <h1 id="hdr-title">✈️ Family Travel <em>Holiday Calendar</em></h1>
+  <p id="hdr-sub">9 Markets · Public &amp; School Holidays · Jan 2026 – Dec 2027</p>
+  <p id="hdr-update"></p>
+</div>
+
+<!-- FILTERS -->
+<div class="panel">
+  <div class="frow">
+    <div class="flabel" id="lbl-mkt">🌏 Market</div>
+    <div class="chips" id="mkt-chips">
+      <button class="chip chip-reset on" id="chip-all-mkt" onclick="resetMarkets()">All</button>
+    </div>
+  </div>
+  <div class="frow">
+    <div class="flabel" id="lbl-mon">📅 Month</div>
+    <div class="chips" id="mon-chips">
+      <button class="chip chip-reset on" id="chip-all-mon" onclick="resetMonths()">All Year</button>
+    </div>
+  </div>
+  <div class="frow">
+    <div class="toggle-row">
+      <label class="tog">
+        <input type="checkbox" id="sch-tog" aria-labelledby="lbl-sch-tog">
+        <span class="slot"></span>
+      </label>
+      <span class="tog-lbl" id="lbl-sch-tog">🎒 School holidays only</span>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="panel" style="padding:12px 18px;">
+  <div class="flabel" id="lbl-dur" style="margin-bottom:8px">⏱ Holiday Duration</div>
+  <div class="legend">
+    <div class="lgitem"><div class="lgdot" style="background:#DDD6FE"></div><span id="leg-d1">1–3 days</span></div>
+    <div class="lgitem"><div class="lgdot" style="background:#FDE68A"></div><span id="leg-d4">4–7 days</span></div>
+    <div class="lgitem"><div class="lgdot" style="background:#FDBA74"></div><span id="leg-d7">7–14 days</span></div>
+    <div class="lgitem"><div class="lgdot" style="background:#86EFAC"></div><span id="leg-d14">14+ days 🌴</span></div>
+    <div class="lgsep"></div>
+    <div class="lgitem"><div class="lgdot" style="background:#DBEAFE;border:1px solid #93C5FD"></div><span id="leg-sch">School holiday</span></div>
+    <div class="lgitem"><div class="lgdot" style="background:#FEF3C7;border:1px solid #FCD34D"></div><span id="leg-pub">Public holiday (muted)</span></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="panel" style="padding:14px 16px;">
+  <div class="tl-hint">📌 <span id="hint-scroll">Scroll horizontally to view full year</span> &nbsp;·&nbsp; <b id="hint-filter">Click market / month chips above to filter rows &amp; columns</b></div>
+  <div class="tl-wrap">
+    <table class="tl" id="tl-table"></table>
+  </div>
+</div>
+
+<!-- DETAIL CARDS -->
+<div id="cards-section"></div>
+
+<!-- PENDING / NOT YET PUBLISHED -->
+<div id="pending-section"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  TRANSLATIONS
+// ═══════════════════════════════════════════════
+const TRANS = {
+  en: {
+    pageTitle:   '✈️ Family Holiday Calendar 2026–2027',
+    badge:       'Trip.com Family · 2026–2027',
+    title:       '✈️ Family Travel <em>Holiday Calendar</em>',
+    subtitle:    '9 Markets · Public & School Holidays · Jan 2026 – Dec 2027',
+    updated:     '2027 dates checked 8 Dec 2026 · School dates vary by location and school; check labels and sources.',
+    lblMkt:      '🌏 Market',
+    lblMon:      '📅 Month',
+    allMkt:      'All',
+    allYear:     'All Periods',
+    schTog:      '🎒 School holidays only',
+    lblDur:      '⏱ Holiday Duration',
+    legD1:       '1–3 days',
+    legD4:       '4–7 days',
+    legD7:       '7–14 days',
+    legD14:      '14+ days 🌴',
+    legSch:      'School holiday',
+    legPub:      'Public holiday (muted)',
+    hintScroll:  'Scroll horizontally to view Jan 2026 – Dec 2027',
+    hintFilter:  'Filter by market or month. When holidays share a week, the timeline prioritizes the longer break.',
+    noData:      'No data to display',
+    noHoliday:   'No holidays match your filters',
+    holidays:    'holidays',
+    school:      'school',
+    schType:     '🎒 School',
+    pubType:     '🎌 Public',
+    bothType:    '🎌🎒 Both',
+    mktCorner:   'Market',
+    wkLabel:     'Wk',
+    pendingTitle:'⚠️ Dates not verified',
+    pendingDesc: 'No date is entered where the relevant schedule could not be verified. Check the relevant school or government authority before booking.',
+    pendingBadge:'To be confirmed',
+    reference:   'Planning reference',
+    conditional: 'Subject to change',
+    groupB:      'Group B school calendar (most states and federal territories)',
+    dur: { '1':'1–3d', '4':'4–7d', '7':'7–14d', '14':'14d+' },
+    months:      ['','Jan 2026','Feb 2026','Mar 2026','Apr 2026','May 2026','Jun 2026',
+                  'Jul 2026','Aug 2026','Sep 2026','Oct 2026','Nov 2026','Dec 2026',
+                  'Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027',
+                  'Jul 2027','Aug 2027','Sep 2027','Oct 2027','Nov 2027','Dec 2027'],
+    monthsAbbr:  ['',"Jan'26","Feb'26","Mar'26","Apr'26","May'26","Jun'26",
+                  "Jul'26","Aug'26","Sep'26","Oct'26","Nov'26","Dec'26",
+                  "Jan'27","Feb'27","Mar'27","Apr'27","May'27","Jun'27",
+                  "Jul'27","Aug'27","Sep'27","Oct'27","Nov'27","Dec'27"],
+  },
+  zh: {
+    pageTitle:   '✈️ 亲子旅行节假日日历 2026–2027',
+    badge:       'Trip.com 亲子频道 · 2026–2027年',
+    title:       '✈️ 亲子旅行<em>节假日日历</em>',
+    subtitle:    '9个市场 · 公共假期与学校假期 · 2026年1月–2027年12月',
+    updated:     '2027年数据核对于2026年12月8日 · 各地、各校安排可能不同，请查看条目标记和来源。',
+    lblMkt:      '🌏 市场',
+    lblMon:      '📅 月份',
+    allMkt:      '全部',
+    allYear:     '全部时段',
+    schTog:      '🎒 仅显示学校假期',
+    lblDur:      '⏱ 假期时长',
+    legD1:       '1–3天',
+    legD4:       '4–7天',
+    legD7:       '7–14天',
+    legD14:      '14天以上 🌴',
+    legSch:      '学校假期',
+    legPub:      '公共假期',
+    hintScroll:  '横向滚动查看2026年1月–2027年12月',
+    hintFilter:  '按市场和月份筛选；同周有多个假期时，时间轴优先展示较长的一段。',
+    noData:      '暂无数据',
+    noHoliday:   '没有符合筛选条件的假期',
+    holidays:    '个假期',
+    school:      '学校',
+    schType:     '🎒 学校假期',
+    pubType:     '🎌 公共假期',
+    bothType:    '🎌🎒 双重假期',
+    mktCorner:   '市场',
+    wkLabel:     '周',
+    pendingTitle:'⚠️ 日期待核实',
+    pendingDesc: '未核实的日期不做推算，暂不填入时间轴。预订前请以学校或主管部门最新公告为准。',
+    pendingBadge:'待确认',
+    reference:   '参考日期',
+    conditional: '日期可能调整',
+    groupB:      'B组校历（多数州及联邦直辖区）',
+    dur: { '1':'1-3天', '4':'4-7天', '7':'7-14天', '14':'14天+' },
+    months:      ['','2026年1月','2026年2月','2026年3月','2026年4月','2026年5月','2026年6月',
+                  '2026年7月','2026年8月','2026年9月','2026年10月','2026年11月','2026年12月',
+                  '2027年1月','2027年2月','2027年3月','2027年4月','2027年5月','2027年6月',
+                  '2027年7月','2027年8月','2027年9月','2027年10月','2027年11月','2027年12月'],
+    monthsAbbr:  ['','26.1月','26.2月','26.3月','26.4月','26.5月','26.6月',
+                  '26.7月','26.8月','26.9月','26.10月','26.11月','26.12月',
+                  '27.1月','27.2月','27.3月','27.4月','27.5月','27.6月',
+                  '27.7月','27.8月','27.9月','27.10月','27.11月','27.12月'],
+  }
+};
+
+// ═══════════════════════════════════════════════
+//  CONSTANTS
+// ═══════════════════════════════════════════════
+
+const MARKETS = [
+  {id:'HK', name:'Hong Kong',    name_zh:'香港',      flag:'🇭🇰', color:'#E53E6D'},
+  {id:'TW', name:'Taiwan',       name_zh:'台湾',      flag:'🇹🇼', color:'#0D9488'},
+  {id:'MY', name:'Malaysia',     name_zh:'马来西亚',  flag:'🇲🇾', color:'#2563EB'},
+  {id:'SG', name:'Singapore',    name_zh:'新加坡',    flag:'🇸🇬', color:'#16A34A'},
+  {id:'KR', name:'Korea',        name_zh:'韩国',      flag:'🇰🇷', color:'#D97706'},
+  {id:'TH', name:'Thailand',     name_zh:'泰国',      flag:'🇹🇭', color:'#7C3AED'},
+  {id:'ID', name:'Indonesia',    name_zh:'印度尼西亚',flag:'🇮🇩', color:'#DC2626'},
+  {id:'JP', name:'Japan',        name_zh:'日本',      flag:'🇯🇵', color:'#DB2777'},
+  {id:'RU', name:'Russia',       name_zh:'俄罗斯',    flag:'🇷🇺', color:'#0891B2'},
+];
+
+// Indices 1–12 are 2026; 13–24 are 2027.
+const MONTHS = Array.from({length:24}, (_, i)=>i+1);
+const MON_DAYS = [0, ...MONTHS.map(m=>new Date(Date.UTC(2026,m,0)).getUTCDate())];
+
+// Generate week segments: {id, month, wk, s(start day), e(end day)}
+const WEEKS = [];
+for (const m of MONTHS){
+  let wk=1, d=1;
+  while(d <= MON_DAYS[m]){
+    const e = Math.min(d+6, MON_DAYS[m]);
+    WEEKS.push({id:`${m}-${wk}`, month:m, wk, s:d, e});
+    d+=7; wk++;
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  HOLIDAY DATA
+// ═══════════════════════════════════════════════
+// type: 'school' | 'public' | 'both'
+// start/end: [month, day]
+
+const HOLIDAYS = [
+  // ── HK ──
+  {market:'HK', name:"New Year's Day",              name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'HK', name:"New Year School Break",        name_zh:'元旦学校假期',            start:[1,1],  end:[1,4],  days:4,  type:'school',  note:'Usually extended to Jan 4'},
+  {market:'HK', name:'Lunar New Year',               name_zh:'农历新年',               start:[2,17], end:[2,19], days:3,  type:'both'},
+  {market:'HK', name:'Easter & Spring Break',        name_zh:'复活节及春假',            start:[4,3],  end:[4,11], days:9,  type:'school',  note:'Public holidays Apr 3–7; schools typically extend to Apr 11'},
+  {market:'HK', name:'Ching Ming Festival',          name_zh:'清明节',                 start:[4,7],  end:[4,7],  days:1,  type:'public'},
+  {market:'HK', name:'Labour Day',                   name_zh:'劳动节',                 start:[5,1],  end:[5,1],  days:1,  type:'public'},
+  {market:'HK', name:"Buddha's Birthday",            name_zh:'佛诞',                   start:[5,25], end:[5,25], days:1,  type:'public'},
+  {market:'HK', name:'Dragon Boat Festival',         name_zh:'端午节',                 start:[6,19], end:[6,19], days:1,  type:'public'},
+  {market:'HK', name:'HKSAR Establishment Day',      name_zh:'香港回归纪念日',          start:[7,1],  end:[7,1],  days:1,  type:'public'},
+  {market:'HK', name:'Summer Vacation',              name_zh:'暑假',                   start:[7,10], end:[8,31], days:53, type:'school',  note:'~7.5 weeks; varies by school'},
+  {market:'HK', name:'Mid-Autumn Festival',          name_zh:'中秋节',                 start:[9,26], end:[9,26], days:1,  type:'public'},
+  {market:'HK', name:'National Day',                 name_zh:'国庆日',                 start:[10,1], end:[10,1], days:1,  type:'public'},
+  {market:'HK', name:'Chung Yeung Festival',         name_zh:'重阳节',                 start:[10,19],end:[10,19],days:1,  type:'public'},
+  {market:'HK', name:'Christmas',                    name_zh:'圣诞节',                 start:[12,25],end:[12,26],days:2,  type:'public'},
+  {market:'HK', name:'Christmas & New Year school break',name_zh:'圣诞及元旦学校假期',start:[12,24],end:[13,2],days:10,type:'school',source:'HKSchool',status:'reference',note:'Education Bureau sample calendar; each school sets its own dates.',note_zh:'教育局校历示例，各校日期不同。'},
+
+  // ── TW ──
+  {market:'TW', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'TW', name:'Winter Vacation (incl. CNY)',  name_zh:'寒假（含春节）',          start:[1,21], end:[2,22], days:33, type:'school',  note:'Uninterrupted break Jan 24–Feb 22'},
+  {market:'TW', name:'Spring Festival Holiday',      name_zh:'春节假期',               start:[2,16], end:[2,20], days:5,  type:'public'},
+  {market:'TW', name:'Peace Memorial Day',           name_zh:'和平纪念日',             start:[2,28], end:[2,28], days:1,  type:'public'},
+  {market:'TW', name:"Children's Day & Qingming",    name_zh:'儿童节及清明节',          start:[4,4],  end:[4,5],  days:2,  type:'public'},
+  {market:'TW', name:'Labour Day',                   name_zh:'劳动节',                 start:[5,1],  end:[5,1],  days:1,  type:'public'},
+  {market:'TW', name:'Dragon Boat Festival',         name_zh:'端午节',                 start:[6,19], end:[6,19], days:1,  type:'public'},
+  {market:'TW', name:'Summer Vacation',              name_zh:'暑假',                   start:[7,1],  end:[8,30], days:61, type:'school'},
+  {market:'TW', name:'Mid-Autumn Festival',          name_zh:'中秋节',                 start:[9,25], end:[9,25], days:1,  type:'public'},
+  {market:'TW', name:"Teachers' Day (new)",          name_zh:'教师节（新增）',          start:[9,28], end:[9,28], days:1,  type:'public', note:'New public holiday from 2025'},
+  {market:'TW', name:'National Day',                 name_zh:'国庆日',                 start:[10,10],end:[10,10],days:1,  type:'public'},
+  {market:'TW', name:'Taiwan Retrocession Day (new)',name_zh:'台湾光复节（新增）',      start:[10,25],end:[10,25],days:1,  type:'public', note:'New public holiday from 2025'},
+  {market:'TW', name:'Constitution Day (new)',       name_zh:'行宪纪念日（新增）',      start:[12,25],end:[12,25],days:1,  type:'public', note:'New public holiday from 2025'},
+
+  // ── MY (Group B – majority of states) ──
+  {market:'MY', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'MY', name:'Chinese New Year',             name_zh:'农历新年',               start:[2,17], end:[2,18], days:2,  type:'public'},
+  {market:'MY', name:'CNY School Holiday',           name_zh:'春节学校假期',            start:[2,16], end:[2,20], days:3,  type:'school',  note:'Group B: Feb 16, 19–20'},
+  {market:'MY', name:'Hari Raya Aidilfitri (est.)',  name_zh:'开斋节（估算）',          start:[3,21], end:[3,22], days:2,  type:'public',  note:'⚠️ Islamic calendar, subject to moon sighting'},
+  {market:'MY', name:'Term 1 Break + Hari Raya',     name_zh:'第一学期假期 + 开斋节',  start:[3,19], end:[3,29], days:11, type:'school',  note:'Group B: Eid holiday Mar 19–22 + term break Mar 21–29'},
+  {market:'MY', name:'Labour Day',                   name_zh:'劳动节',                 start:[5,1],  end:[5,1],  days:1,  type:'public'},
+  {market:'MY', name:'Mid-Year School Break',        name_zh:'年中学校假期',            start:[5,23], end:[6,7],  days:16, type:'school',  note:'Group B, ~2.5 weeks'},
+  {market:'MY', name:'Hari Raya Haji (est.)',        name_zh:'哈吉节（估算）',          start:[5,27], end:[5,28], days:2,  type:'public',  note:'⚠️ Islamic calendar'},
+  {market:'MY', name:'Wesak Day',                    name_zh:'卫塞节',                 start:[5,31], end:[5,31], days:1,  type:'public'},
+  {market:'MY', name:"Yang di-Pertuan Agong's B'day",name_zh:'最高元首华诞',           start:[6,1],  end:[6,1],  days:1,  type:'public'},
+  {market:'MY', name:'Merdeka Day',                  name_zh:'国庆日',                 start:[8,31], end:[8,31], days:1,  type:'public'},
+  {market:'MY', name:'Term 2 School Break',          name_zh:'第二学期假期',            start:[8,29], end:[9,6],  days:9,  type:'school',  note:'Group B'},
+  {market:'MY', name:'Malaysia Day',                 name_zh:'马来西亚日',             start:[9,16], end:[9,16], days:1,  type:'public'},
+  {market:'MY', name:'Deepavali',                    name_zh:'屠妖节',                 start:[11,8], end:[11,8], days:1,  type:'public'},
+  {market:'MY', name:'Year-End School Holiday',      name_zh:'年末学校假期',            start:[12,5], end:[12,31],days:27, type:'school',  note:'Group B, ~4 weeks'},
+  {market:'MY', name:'Christmas',                    name_zh:'圣诞节',                 start:[12,25],end:[12,25],days:1,  type:'public'},
+
+  // ── SG ──
+  {market:'SG', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'SG', name:'Chinese New Year',             name_zh:'农历新年',               start:[2,17], end:[2,18], days:2,  type:'public'},
+  {market:'SG', name:'School Term I–II Break',       name_zh:'第一至二学期假期',        start:[3,13], end:[3,23], days:11, type:'school',  note:'MOE official, 11 days'},
+  {market:'SG', name:'Hari Raya Puasa (est.)',       name_zh:'开斋节（估算）',          start:[3,21], end:[3,21], days:1,  type:'public',  note:'⚠️ School in-lieu Mar 23'},
+  {market:'SG', name:'Good Friday',                  name_zh:'耶稣受难日',             start:[4,3],  end:[4,3],  days:1,  type:'public'},
+  {market:'SG', name:'Labour Day',                   name_zh:'劳动节',                 start:[5,1],  end:[5,1],  days:1,  type:'public'},
+  {market:'SG', name:'Hari Raya Haji (est.)',        name_zh:'哈吉节（估算）',          start:[5,27], end:[5,27], days:1,  type:'public',  note:'⚠️ Islamic calendar'},
+  {market:'SG', name:'Mid-Year School Break',        name_zh:'年中学校假期',            start:[5,29], end:[6,29], days:32, type:'school',  note:'MOE official, ~4.5 weeks'},
+  {market:'SG', name:'Vesak Day',                    name_zh:'卫塞节',                 start:[5,31], end:[5,31], days:1,  type:'public',  note:'In-lieu Jun 1'},
+  {market:'SG', name:'Youth Day',                    name_zh:'青年节',                 start:[7,6],  end:[7,6],  days:1,  type:'school'},
+  {market:'SG', name:'National Day',                 name_zh:'国庆日',                 start:[8,9],  end:[8,9],  days:1,  type:'public',  note:'In-lieu Aug 10'},
+  {market:'SG', name:'School Term III–IV Break',     name_zh:'第三至四学期假期',        start:[9,4],  end:[9,14], days:11, type:'school',  note:'MOE official, 11 days'},
+  {market:'SG', name:'Deepavali',                    name_zh:'屠妖节',                 start:[11,8], end:[11,8], days:1,  type:'public',  note:'In-lieu Nov 9'},
+  {market:'SG', name:'Year-End School Holiday',      name_zh:'年末学校假期',            start:[11,20],end:[12,31],days:42, type:'school',  note:'MOE official, ~6 weeks'},
+  {market:'SG', name:'Christmas',                    name_zh:'圣诞节',                 start:[12,25],end:[12,25],days:1,  type:'public'},
+
+  // ── KR ──
+  {market:'KR', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'KR', name:'Spring Break (year transition)',name_zh:'春假（学年交接）',        start:[2,10], end:[3,1],  days:19, type:'school',  note:'~2–3 weeks; varies by school. New school year starts Mar'},
+  {market:'KR', name:'Seollal (Lunar New Year)',     name_zh:'春节（农历新年）',         start:[2,16], end:[2,18], days:3,  type:'public'},
+  {market:'KR', name:'Independence Movement Day',    name_zh:'三一独立运动纪念日',      start:[3,1],  end:[3,1],  days:1,  type:'public',  note:'In-lieu Mar 2'},
+  {market:'KR', name:"Workers' Day (new official)",  name_zh:'劳动节（新增）',          start:[5,1],  end:[5,1],  days:1,  type:'public',  note:'New official public holiday from 2026'},
+  {market:'KR', name:"Children's Day",               name_zh:'儿童节',                 start:[5,5],  end:[5,5],  days:1,  type:'public'},
+  {market:'KR', name:"Buddha's Birthday",            name_zh:'佛诞',                   start:[5,24], end:[5,24], days:1,  type:'public',  note:'In-lieu May 25'},
+  {market:'KR', name:'Local Election Day',           name_zh:'地方选举日',             start:[6,3],  end:[6,3],  days:1,  type:'public',  note:'Every 4 years'},
+  {market:'KR', name:'Constitution Day (reinstated)',name_zh:'制宪节（恢复）',          start:[7,17], end:[7,17], days:1,  type:'public'},
+  {market:'KR', name:'Summer Vacation',              name_zh:'暑假',                   start:[7,20], end:[8,20], days:32, type:'school',  note:'~4 weeks; varies by school'},
+  {market:'KR', name:'Liberation Day',               name_zh:'光复节',                 start:[8,15], end:[8,15], days:1,  type:'public',  note:'In-lieu Aug 17'},
+  {market:'KR', name:'Chuseok (Korean Thanksgiving)',name_zh:'秋夕（韩国感恩节）',      start:[9,24], end:[9,26], days:3,  type:'public'},
+  {market:'KR', name:'National Foundation Day',      name_zh:'开天节',                 start:[10,3], end:[10,3], days:1,  type:'public',  note:'In-lieu Oct 5'},
+  {market:'KR', name:'Hangul Day',                   name_zh:'韩文节',                 start:[10,9], end:[10,9], days:1,  type:'public'},
+  {market:'KR', name:'Christmas',                    name_zh:'圣诞节',                 start:[12,25],end:[12,25],days:1,  type:'public'},
+  {market:'KR', name:'Winter Vacation (Dec portion)',name_zh:'寒假（12月部分）',        start:[12,20],end:[12,31],days:12, type:'school',  note:'Extends to ~Jan 20; total ~4–5 weeks'},
+
+  // ── TH ──
+  {market:'TH', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'TH', name:'Makha Bucha Day',              name_zh:'万佛节',                 start:[3,3],  end:[3,3],  days:1,  type:'public'},
+  {market:'TH', name:'Summer Vacation (Main)',       name_zh:'暑假（主）',              start:[3,31], end:[5,3],  days:34, type:'school',  note:'Thai public school year is May–Mar. Main vacation Mar–May'},
+  {market:'TH', name:'Chakri Memorial Day',          name_zh:'查克里纪念日',            start:[4,6],  end:[4,6],  days:1,  type:'public'},
+  {market:'TH', name:'Songkran Festival',            name_zh:'宋干节',                 start:[4,13], end:[4,15], days:3,  type:'public'},
+  {market:'TH', name:'Labour Day',                   name_zh:'劳动节',                 start:[5,1],  end:[5,1],  days:1,  type:'public'},
+  {market:'TH', name:'Coronation Day',               name_zh:'加冕纪念日',             start:[5,4],  end:[5,4],  days:1,  type:'public'},
+  {market:'TH', name:'Visakha Bucha Day',            name_zh:'维沙卡节',               start:[5,31], end:[5,31], days:1,  type:'public',  note:'In-lieu Jun 1'},
+  {market:'TH', name:"King Rama X's Birthday",       name_zh:'玛哈·哇集拉隆功国王诞辰', start:[7,28], end:[7,28], days:1,  type:'public'},
+  {market:'TH', name:'Asahna Bucha Day',             name_zh:'亚萨暮日',               start:[7,29], end:[7,29], days:1,  type:'public'},
+  {market:'TH', name:"Mother's Day",                 name_zh:'母亲节',                 start:[8,12], end:[8,12], days:1,  type:'public'},
+  {market:'TH', name:'Semester Break',               name_zh:'学期假期',               start:[10,8], end:[10,30],days:23, type:'school',  note:'Between semester 1 and 2, ~3 weeks'},
+  {market:'TH', name:'King Bhumibol Memorial Day',   name_zh:'普密蓬国王纪念日',        start:[10,13],end:[10,13],days:1,  type:'public'},
+  {market:'TH', name:'Chulalongkorn Memorial Day',   name_zh:'朱拉隆功纪念日',          start:[10,23],end:[10,23],days:1,  type:'public'},
+  {market:'TH', name:"King Bhumibol's Birthday",     name_zh:'普密蓬国王诞辰',          start:[12,5], end:[12,5], days:1,  type:'public',  note:'In-lieu Dec 7'},
+  {market:'TH', name:'Constitution Day',             name_zh:'宪法日',                 start:[12,10],end:[12,10],days:1,  type:'public'},
+  {market:'TH', name:"New Year's Eve",               name_zh:'新年前夕',               start:[12,31],end:[12,31],days:1,  type:'public'},
+
+  // ── ID ──
+  {market:'ID', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'ID', name:"Isra Mi'raj",                  name_zh:'登宵节',                 start:[1,16], end:[1,16], days:1,  type:'public'},
+  {market:'ID', name:'Chinese New Year (Imlek)',      name_zh:'农历新年',               start:[2,17], end:[2,17], days:1,  type:'public'},
+  {market:'ID', name:'Nyepi (Balinese New Year)',     name_zh:'静寂日（巴厘新年）',      start:[3,19], end:[3,19], days:1,  type:'public'},
+  {market:'ID', name:'Idul Fitri + Cuti Bersama (est.)',name_zh:'开斋节 + 共同假期（估算）',start:[3,20],end:[3,24],days:5, type:'both',   note:'⚠️ Mar 21–22 public holiday + joint leave; ~5-day block'},
+  {market:'ID', name:'Eid School Holiday',           name_zh:'开斋节学校假期',          start:[3,19], end:[3,26], days:8,  type:'school',  note:'Includes 1 day before & after'},
+  {market:'ID', name:'Good Friday',                  name_zh:'耶稣受难日',             start:[4,3],  end:[4,3],  days:1,  type:'public'},
+  {market:'ID', name:'Easter Sunday',                name_zh:'复活节',                 start:[4,5],  end:[4,5],  days:1,  type:'public'},
+  {market:'ID', name:'Labour Day',                   name_zh:'劳动节',                 start:[5,1],  end:[5,1],  days:1,  type:'public'},
+  {market:'ID', name:'Ascension of Jesus',           name_zh:'耶稣升天节',             start:[5,14], end:[5,14], days:1,  type:'public'},
+  {market:'ID', name:'Idul Adha (est.)',              name_zh:'宰牲节（估算）',          start:[5,27], end:[5,27], days:1,  type:'public',  note:'⚠️ Islamic calendar'},
+  {market:'ID', name:'Vesak Day',                    name_zh:'卫塞节',                 start:[5,31], end:[5,31], days:1,  type:'public'},
+  {market:'ID', name:'Pancasila Day',                name_zh:'建国五基日',             start:[6,1],  end:[6,1],  days:1,  type:'public'},
+  {market:'ID', name:'Islamic New Year',             name_zh:'伊斯兰新年',             start:[6,16], end:[6,16], days:1,  type:'public'},
+  {market:'ID', name:'Year-End School Holiday',      name_zh:'年末学校假期',            start:[6,22], end:[7,3],  days:12, type:'school',  note:'Jakarta reference; varies by province'},
+  {market:'ID', name:'Independence Day',             name_zh:'独立日',                 start:[8,17], end:[8,17], days:1,  type:'public'},
+  {market:'ID', name:"Prophet's Birthday (Maulid)",  name_zh:'先知诞辰（圣纪节）',      start:[8,25], end:[8,25], days:1,  type:'public'},
+  {market:'ID', name:'Semester 1 school break',name_zh:'第一学期假期',start:[12,19],end:[13,2],days:15,type:'school',source:'IDSchool',status:'reference',note:'Jakarta calendar; other provinces may differ.',note_zh:'以雅加达校历为例，其他省份可能不同。'},
+  {market:'ID', name:'Christmas',                    name_zh:'圣诞节',                 start:[12,25],end:[12,25],days:1,  type:'public'},
+
+  // ── JP ──
+  {market:'JP', name:"New Year's Day",               name_zh:'元旦',                   start:[1,1],  end:[1,1],  days:1,  type:'public'},
+  {market:'JP', name:'Winter Break (Jan portion)',   name_zh:'寒假（1月部分）',          start:[1,1],  end:[1,7],  days:7,  type:'school',  note:'Winter break ~Dec 24–Jan 7; this is the 2026 portion'},
+  {market:'JP', name:'Coming-of-Age Day',            name_zh:'成人节',                 start:[1,12], end:[1,12], days:1,  type:'public'},
+  {market:'JP', name:'National Foundation Day',      name_zh:'建国纪念日',             start:[2,11], end:[2,11], days:1,  type:'public'},
+  {market:'JP', name:"Emperor's Birthday",           name_zh:'天皇诞辰',               start:[2,23], end:[2,23], days:1,  type:'public'},
+  {market:'JP', name:'Vernal Equinox Day',           name_zh:'春分日',                 start:[3,20], end:[3,20], days:1,  type:'public'},
+  {market:'JP', name:'Spring Break',                 name_zh:'春假',                   start:[3,25], end:[4,9],  days:16, type:'school'},
+  {market:'JP', name:'Golden Week',                  name_zh:'黄金周',                 start:[4,29], end:[5,6],  days:8,  type:'public',  note:"Showa Day + Constitution Day + Greenery Day + Children's Day"},
+  {market:'JP', name:'Marine Day',                   name_zh:'海洋日',                 start:[7,20], end:[7,20], days:1,  type:'public'},
+  {market:'JP', name:'Summer Vacation',              name_zh:'暑假',                   start:[7,22], end:[8,26], days:36, type:'school'},
+  {market:'JP', name:'Mountain Day',                 name_zh:'山之日',                 start:[8,11], end:[8,11], days:1,  type:'public'},
+  {market:'JP', name:'Obon Festival',                name_zh:'盂兰盆节',               start:[8,13], end:[8,16], days:4,  type:'public',  note:'Not an official holiday, but a major travel peak'},
+  {market:'JP', name:'Silver Week',                  name_zh:'白银周',                 start:[9,21], end:[9,23], days:3,  type:'public',  note:'Respect for the Aged Day + Autumnal Equinox, 3-day weekend'},
+  {market:'JP', name:'Sports Day',                   name_zh:'体育日',                 start:[10,12],end:[10,12],days:1,  type:'public'},
+  {market:'JP', name:'Culture Day',                  name_zh:'文化日',                 start:[11,3], end:[11,3], days:1,  type:'public'},
+  {market:'JP', name:'Labor Thanksgiving Day',       name_zh:'勤劳感谢日',             start:[11,22],end:[11,22],days:1,  type:'public'},
+  {market:'JP', name:'Winter break',name_zh:'寒假',start:[12,26],end:[13,7],days:13,type:'school',source:'JPSchool',status:'reference',note:'Tokyo Nerima ward calendar; dates differ by locality.',note_zh:'以东京练马区校历为例，各地日期不同。'},
+
+  // ── RU ──
+  {market:'RU', name:'New Year Holidays & Winter School Break', name_zh:'元旦假期及寒假', start:[1,1],  end:[1,11], days:11, type:'both',   note:'Official period runs Dec 31, 2025 – Jan 11, 2026 (incl. Jan 7 Orthodox Christmas); displayed range starts Jan 1 within this calendar\'s window. Source: Постановление Правительства РФ №1466 (2025-09-24) + Минпросвещения письмо №ОК-2142/03 (2025-08-05) — officially confirmed'},
+  {market:'RU', name:"1st-Grade Extra Break",        name_zh:'一年级学生额外假期',      start:[2,16], end:[2,22], days:7,  type:'school', note:'Applies only to 1st-grade students. Source: Минпросвещения письмо №ОК-2142/03 (2025-08-05) — officially confirmed'},
+  {market:'RU', name:'Defender of the Fatherland Day',name_zh:'祖国保卫者日',           start:[2,21], end:[2,23], days:3,  type:'public', note:'Source: Постановление Правительства РФ №1466 (2025-09-24) — officially confirmed'},
+  {market:'RU', name:"International Women's Day",    name_zh:'国际妇女节',             start:[3,7],  end:[3,9],  days:3,  type:'public', note:'Source: Постановление Правительства РФ №1466 (2025-09-24) — officially confirmed'},
+  {market:'RU', name:'Spring School Break',          name_zh:'春假',                   start:[3,28], end:[4,5],  days:9,  type:'school', note:'Source: Минпросвещения письмо №ОК-2142/03 (2025-08-05) — officially confirmed'},
+  {market:'RU', name:'Spring and Labour Day',        name_zh:'春天与劳动节',           start:[5,1],  end:[5,3],  days:3,  type:'public', note:'Source: Постановление Правительства РФ №1466 (2025-09-24) — officially confirmed'},
+  {market:'RU', name:'Victory Day',                  name_zh:'胜利日',                 start:[5,9],  end:[5,11], days:3,  type:'public', note:'Source: Постановление Правительства РФ №1466 (2025-09-24) — officially confirmed'},
+  {market:'RU', name:'Summer Vacation',              name_zh:'暑假',                   start:[5,27], end:[8,31], days:97, type:'school', note:'2025/2026 school year ends May 26, 2026. Source: Минпросвещения письмо №ОК-2142/03 (2025-08-05) — officially confirmed'},
+  {market:'RU', name:'Russia Day',                   name_zh:'俄罗斯日',               start:[6,12], end:[6,14], days:3,  type:'public', note:'Source: Постановление Правительства РФ №1466 (2025-09-24) — officially confirmed'},
+  {market:'RU', name:'Autumn School Break & National Unity Day',name_zh:'秋假及民族团结日',start:[10,26],end:[11,4], days:10, type:'both',   note:'School break Oct 26–Nov 3 (2026/2027 school year) runs directly into the Nov 4 National Unity Day public holiday. Source: Минпросвещения письмо №ОК-1948/03 (2026-07-07) + Трудовой кодекс РФ ст.112 — officially confirmed'},
+  {market:'RU', name:'New Year / Orthodox Christmas & winter school break',name_zh:'元旦、东正教圣诞及学校寒假',start:[12,31],end:[13,10],days:11,type:'both',sources:['RUPublic','RUSchool'],note:'Public break is confirmed; the matching school break is recommended for schools using a quarter system.',note_zh:'公共假期已确认；同一时段的寒假为教育部对四学段制学校的建议。'},
+
+];
+
+const SOURCES = {
+  HKPublic: ['GovHK · 2027 General Holidays', '香港政府 · 2027年公众假期', 'https://www.gov.hk/en/about/abouthk/holiday/2027.htm'],
+  HKSchool: ['Education Bureau · 2026/27 school calendar example', '香港教育局 · 2026/27全日制学校校历示例', 'https://www.edb.gov.hk/attachment/en/curriculum-development/resource-support/guidelines-sch-calendar/Example_school%20calendar_2627_E.pdf'],
+  TWPublic: ['DGPA calendar · official circular and attachments', '行政院人事行政总处 · 116年办公日历及公文', 'https://www.cles.cyc.edu.tw/modules/tadnews/index.php?nsn=4540'],
+  TWSchool: ['MOE · school vacation regulation', '教育部 · 各级学校学生学年学期假期办法', 'https://edu.law.moe.gov.tw/LawContent.aspx?id=FL008424'],
+  MYPublic: ['Prime Minister’s Department schedule reproduced by FMM', '首相署联邦及州假期表（FMM转载）', 'https://www.fmm.org.my/uploads/files/fmm/20260828_144306_GI15%20-%202027%20Public%20Holiday%20National%20&%20State%20-%2027%20Aug.pdf'],
+  MYSchool: ['KPM · 2027 Academic Calendar', '马来西亚教育部 · 2027校历', 'https://jpnperlis.moe.gov.my/images/takwim/akademik2027/Kalendar_Akademik_Tahun_2027.pdf'],
+  SGPublic: ['MOM · Public Holidays for 2027', '新加坡人力部 · 2027年公共假期', 'https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027'],
+  SGSchool: ['MOE · 2027 School Terms and Holidays', '新加坡教育部 · 2027年校历', 'https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027'],
+  KRPublic: ['KASA · 2027 Calendar Almanac', '韩国宇宙航空厅 · 2027年历书', 'https://m.korea.kr/briefing/pressReleaseView.do?newsId=156768474'],
+  KRWinter: ['Jeonju Dongbuk Elementary School · academic calendar', '全州东北小学 · 校历', 'https://school.jbedu.kr/cidongbug/MABADBG/index.do'],
+  KRSummer: ['Baegam Elementary School · school council notice', '龙仁白岩小学 · 校务委员会公告', 'https://packam-e.goeyi.kr/packam-e/na/ntt/selectNttInfo.do?bbsId=1997&mi=3900&nttSn=1586387'],
+  THPublic: ['Bank of Thailand · Notification 37/2569', '泰国央行 · 第37/2569号公告', 'https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/EngPDF/25690175.pdf'],
+  THSchool: ['MOE · academic year regulation', '泰国教育部 · 学年起止规定', 'https://webportal.bangkok.go.th/upload/user/00000075/about_us/O6/Kansuksa/Order_OpenClose_2549.pdf'],
+  IDPublic: ['State Secretariat · three-minister decree and dates', '印度尼西亚国务秘书处 · 三部长联合决定及日期', 'https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027'],
+  IDSchool: ['Jakarta Education Office · Decree 346/2026', '雅加达教育局 · 第346/2026号校历', 'https://edu.jakarta.go.id/cdn/files/photos/cms/safe_1782283147614067495_2026-06-24_13:39:06_3a0f329e_pdf_001.pdf'],
+  JPPublic: ['Cabinet Office · 2027 National Holidays', '日本内阁府 · 2027年国民祝日', 'https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html'],
+  JPSchool: ['Nerima Board of Education · primary and middle schools', '东京练马区教育委员会 · 区立中小学校历', 'https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/oshirase/nyuugakusikitou.html'],
+  RUPublic: ['Government of Russia · Decree No. 1187', '俄罗斯政府 · 第1187号决议', 'https://government.ru/news/59913/'],
+  RUSchool: ['Ministry of Education · 2026/27 recommendations', '俄罗斯教育部 · 2026/27学年建议', 'https://edu.gov.ru/press/11820/minprosvescheniya-rossii-napravilo-v-regiony-rekomendacii-po-grafiku-kanikul-v-2026-27-uchebnomu-godu'],
+};
+
+// 2027 dates are M/D; a hyphen denotes an inclusive range, a comma separates non-consecutive dates.
+function holidays2027(market, type, source, rows, status = ''){
+  const parse = value => {
+    const [m,d]=value.split('/').map(Number);
+    return [12+m,d];
+  };
+  const timestamp = ([m,d]) => Date.UTC(2026,m-1,d);
+  return rows.map(([range, name, name_zh, note, note_zh, entryStatus])=>{
+    const ranges=range.split(',').map(part=>{
+      const [from,to=from]=part.split('-').map(parse);
+      return [from,to];
+    });
+    const days=ranges.reduce((total,[start,end])=>total+1+(timestamp(end)-timestamp(start))/86400000,0);
+    return {market,type,source,name,name_zh,note,note_zh,status:entryStatus||status,
+      start:ranges[0][0],end:ranges.at(-1)[1],days,...(ranges.length>1?{ranges}:{})};
+  });
+}
+
+HOLIDAYS.push(
+  ...holidays2027('HK','public','HKPublic',[
+    ['1/1',"New Year's Day",'元旦'],
+    ['2/6-2/9','Lunar New Year break','农历新年连休','Feb 7 is Sunday; Feb 9 is the substitute holiday.','2月7日为星期日，2月9日补假。'],
+    ['3/26-3/29','Easter long weekend','复活节连休','General holidays: Mar 26, 27 and 29; Mar 28 is Sunday.','公众假期为3月26、27、29日，28日是星期日。'],
+    ['4/5','Ching Ming Festival','清明节'], ['5/1','Labour Day','劳动节'], ['5/13',"Buddha's Birthday",'佛诞'],
+    ['6/9','Tuen Ng Festival','端午节'], ['7/1','HKSAR Establishment Day','香港特别行政区成立纪念日'],
+    ['9/16','Day after Mid-Autumn Festival','中秋节翌日'], ['10/1','National Day','国庆日'], ['10/8','Chung Yeung Festival','重阳节'],
+    ['12/25-12/27','Christmas long weekend','圣诞节连休','General holidays on Dec 25 and 27, with Sunday in between.','公众假期为12月25日和27日，中间为星期日。'],
+  ]),
+  ...holidays2027('HK','school','HKSchool',[
+    ['2/4-2/13','Lunar New Year school break','农历新年学校假期'],
+    ['3/24-3/31','Easter school break','复活节学校假期'],
+    ['7/9-8/31','Summer vacation','暑假'],
+  ],'reference'),
+  ...holidays2027('TW','public','TWPublic',[
+    ['1/1-1/3',"New Year's Day long weekend",'元旦连休'],
+    ['2/4-2/10','Lunar New Year break','春节连休'],
+    ['2/27-3/1','Peace Memorial Day long weekend','和平纪念日连休'],
+    ['4/3-4/6',"Children's Day & Qingming break",'儿童节及清明节连休'],
+    ['4/30-5/2','Labour Day long weekend','劳动节连休'],
+    ['6/9','Dragon Boat Festival','端午节'], ['9/15','Mid-Autumn Festival','中秋节'], ['9/28',"Teachers’ Day",'教师节'],
+    ['10/9-10/11','National Day long weekend','国庆日连休'], ['10/23-10/25','Taiwan Retrocession Day long weekend','台湾光复暨金门古宁头大捷纪念日连休'],
+    ['12/24-12/26','Constitution Day long weekend','行宪纪念日连休'],
+  ]),
+  ...holidays2027('TW','school','TWSchool',[
+    ['1/21-2/10','Winter vacation','寒假','Standard period under Article 4; local arrangements can differ.','按办法第4条原则日期列示，地方校历可调整。'],
+    ['7/1-8/29','Summer vacation','暑假','Standard period under Article 4; local arrangements can differ.','按办法第4条原则日期列示，地方校历可调整。'],
+  ],'reference'),
+  ...holidays2027('MY','public','MYPublic',[
+    ['1/1',"New Year's Day",'元旦','State/territory holiday, including Kuala Lumpur; not nationwide.','州／联邦直辖区假期，吉隆坡适用，并非全国统一。'],
+    ['2/6-2/7','Chinese New Year','农历新年','Feb 8 is a replacement day in Kuala Lumpur; state rules vary.','吉隆坡2月8日补假，各州规则不同。'],
+    ['2/8','Chinese New Year replacement (Kuala Lumpur)','农历新年补假（吉隆坡）'],
+    ['3/10-3/11','Hari Raya Aidilfitri','开斋节','Dates subject to change.','日期可能调整。','conditional'],
+    ['5/1','Labour Day','劳动节'],
+    ['5/17','Hari Raya Haji','哈吉节','Dates subject to change; May 18 is additionally a state holiday in Kedah, Kelantan, Perlis and Terengganu.','日期可能调整；吉打、吉兰丹、玻璃市及登嘉楼另于5月18日放假。','conditional'],
+    ['5/20','Wesak Day','卫塞节'], ['6/6','Awal Muharram','伊斯兰新年','Replacement rules vary by state and may interact with the June 7 holiday.','补假视各州规则而定，也可能受6月7日假期影响。'],
+    ['6/7','Birthday of the Yang di-Pertuan Agong','最高元首华诞'],
+    ['8/15','Maulidur Rasul','先知诞辰','Sunday: replacement rules vary by state.','适逢星期日，各州补假规则不同。'],
+    ['8/31','Merdeka Day','国庆日'], ['9/16','Malaysia Day','马来西亚日'],
+    ['10/28','Deepavali','屠妖节','Not observed in Sarawak; date subject to change.','砂拉越不放假；日期可能调整。','conditional'], ['12/25','Christmas Day','圣诞节'],
+  ]),
+  ...holidays2027('MY','school','MYSchool',[
+    ['2/5,2/9-2/12','Chinese New Year school closures','春节学校加假'],
+    ['3/6-3/14','Term 1 break','第一学期假期'], ['5/18-5/19','Hari Raya Haji school closures','哈吉节学校加假'],
+    ['5/21','Wesak school closure','卫塞节学校加假'], ['5/22-6/6','Mid-year school break','年中学校假期'],
+    ['8/28-9/5','Term 2 break','第二学期假期'],
+    ['10/27,10/29','Deepavali school closures (except Sarawak)','屠妖节学校加假（砂拉越除外）'],
+    ['10/28','Deepavali school closure (Sarawak only)','屠妖节学校加假（仅砂拉越）'],
+    ['12/4-12/31','Year-end school break','年末学校假期','The 2028 school year starts Jan 3.','2028学年1月3日开学。'],
+  ]),
+  ...holidays2027('SG','public','SGPublic',[
+    ['1/1',"New Year's Day",'元旦'], ['2/6-2/8','Chinese New Year','农历新年','Feb 8 is the observed public holiday.','2月8日为补假。'],
+    ['3/10','Hari Raya Puasa','开斋节'], ['3/26','Good Friday','耶稣受难日'], ['5/1','Labour Day','劳动节'],
+    ['5/17','Hari Raya Haji','哈吉节'], ['5/20','Vesak Day','卫塞节'], ['8/9','National Day','国庆日'],
+    ['10/28','Deepavali','屠妖节'], ['12/25','Christmas Day','圣诞节'],
+  ]),
+  ...holidays2027('SG','school','SGSchool',[
+    ['2/9','Chinese New Year school day off in lieu','春节学校补假'], ['3/13-3/21','Term 1 break','第一学期假期'],
+    ['5/3','Labour Day school day off in lieu','劳动节学校补假'], ['5/29-6/27','Mid-year school break','年中学校假期'],
+    ['7/5','Youth Day school holiday','青年节学校假期'], ['8/10','Day after National Day','国庆日翌日学校假期'],
+    ['9/3',"Teachers’ Day",'教师节'], ['9/4-9/12','Term 3 break','第三学期假期'],
+    ['10/8',"Children’s Day (primary only)",'儿童节（仅小学阶段）'],
+    ['11/20-12/31','Year-end school break','年末学校假期','Dec 27 is a school day off in lieu for Christmas and falls within this break.','12月27日为圣诞节学校补假，已在这段假期内。'],
+  ]),
+  ...holidays2027('KR','public','KRPublic',[
+    ['1/1',"New Year's Day",'元旦'], ['2/6-2/9','Seollal (incl. substitute day)','春节（含补假）'],
+    ['3/1','Independence Movement Day','三一独立运动纪念日'], ['5/1','Labour Day','劳动节'], ['5/3','Labour Day substitute','劳动节补假'],
+    ['5/5',"Children’s Day",'儿童节'], ['5/13',"Buddha’s Birthday",'佛诞'], ['6/6','Memorial Day','显忠日'],
+    ['7/17','Constitution Day','制宪节'], ['7/19','Constitution Day substitute','制宪节补假'],
+    ['8/15-8/16','Liberation Day (incl. substitute day)','光复节（含补假）'], ['9/14-9/16','Chuseok','秋夕'],
+    ['10/3-10/4','National Foundation Day (incl. substitute day)','开天节（含补假）'], ['10/9','Hangeul Day','韩文节'],
+    ['10/11','Hangeul Day substitute','韩文节补假'], ['12/25','Christmas Day','圣诞节'], ['12/27','Christmas Day substitute','圣诞节补假'],
+  ]),
+  ...holidays2027('KR','school','KRWinter',[
+    ['1/8-2/28','Winter / school-year-end break','寒假及学年末假期','Jeonju Dongbuk Elementary School example only; schools set their own dates.','仅为全州东北小学校历，各校独立排期。'],
+  ],'reference'),
+  ...holidays2027('KR','school','KRSummer',[
+    ['7/27-8/16','Summer vacation','暑假','Baegam Elementary School in Yongin: 2027 plan in the school council notice; not a national date.','龙仁白岩小学校务委员会公告的2027学年安排，仅供参考。'],
+  ],'reference'),
+  ...holidays2027('TH','public','THPublic',[
+    ['1/1',"New Year's Day",'元旦'], ['2/21-2/22','Makha Bucha (incl. substitute day)','万佛节（含补假）'],
+    ['4/6','Chakri Memorial Day','查克里王朝纪念日'], ['4/13-4/15','Songkran Festival','宋干节'],
+    ['5/1','National Labour Day (not government offices)','劳动节（政府机关不适用）'],
+    ['5/3','Labour Day substitute (banks)','劳动节补假（银行）'], ['5/4','Coronation Day','加冕纪念日'],
+    ['5/20','Visakha Bucha Day','维沙卡节'], ['6/3',"Queen Suthida’s Birthday",'素提达王后诞辰'],
+    ['7/18-7/19','Asarnha Bucha (incl. bank substitute day)','亚萨暮日（含银行补假）'],
+    ['7/28',"King Rama X’s Birthday",'拉玛十世诞辰'], ['8/12',"Queen Mother’s Birthday / Mother’s Day",'诗丽吉王太后诞辰／母亲节'],
+    ['10/13','King Bhumibol Memorial Day','普密蓬国王纪念日'], ['10/23','Chulalongkorn Memorial Day','朱拉隆功纪念日'],
+    ['10/25','Chulalongkorn Memorial Day substitute','朱拉隆功纪念日补假'],
+    ['12/5-12/6',"National Day / Father’s Day (incl. substitute day)",'国庆日／父亲节（含补假）'],
+    ['12/10','Constitution Day','宪法日'], ['12/31',"New Year's Eve",'新年前夕'],
+  ]),
+  ...holidays2027('TH','school','THSchool',[
+    ['4/2-5/15','Main school break','学年末长假','Based on the standing calendar; exact reopening date can vary.','按教育部常规学期框架列示，实际上课日以各校为准。'],
+    ['10/12-10/31','October school break','十月学期间假期','Based on the standing Oct 11 closure / Nov 1 opening dates; schools may vary.','按常规10月11日闭学、11月1日开学的框架列示，各校可调整。'],
+  ],'reference'),
+  ...holidays2027('ID','public','IDPublic',[
+    ['1/1',"New Year's Day",'元旦'], ['1/5',"Isra Mi’raj",'登宵节'],
+    ['2/5-2/6','Chinese New Year + joint leave','农历新年及联合休假','Feb 5 is joint leave; Feb 6 is a public holiday.','2月5日是联合休假，2月6日是公共假期。'],
+    ['3/8','Nyepi (Balinese New Year)','静寂日（巴厘新年）'],
+    ['3/9-3/12','Idul Fitri + joint leave','开斋节及联合休假','Mar 9 and 12 are joint leave; Mar 10–11 are public holidays, subject to final religious determination.','3月9日、12日为联合休假；3月10–11日为公共假期，以宗教事务部门最终确认日期为准。','conditional'],
+    ['3/15','Idul Fitri joint leave','开斋节联合休假'],
+    ['3/25-3/26','Good Friday + joint leave','耶稣受难日及联合休假','Mar 25 is joint leave.','3月25日为联合休假。'],
+    ['3/28','Easter Sunday','复活节'], ['5/1','Labour Day','劳动节'], ['5/6','Ascension Day','耶稣升天节'],
+    ['5/17-5/18','Idul Adha + joint leave','宰牲节及联合休假','May 18 is joint leave; the religious date is subject to final confirmation.','5月18日为联合休假；宗教节日日期以最终确认为准。','conditional'],
+    ['5/19-5/20','Vesak Day + joint leave','卫塞节及联合休假','May 19 is joint leave.','5月19日为联合休假。'],
+    ['6/1','Pancasila Day','建国五基日'], ['6/6','Islamic New Year','伊斯兰新年'],
+    ['8/15','Maulid (Prophet’s Birthday)','先知诞辰（圣纪节）'], ['8/17','Independence Day','独立日'],
+    ['12/24-12/25','Christmas + joint leave','圣诞节及联合休假','Dec 24 is joint leave.','12月24日为联合休假。'],
+    ['12/26',"Isra Mi’raj (1449 AH)",'登宵节（伊历1449年）'],
+  ]),
+  ...holidays2027('ID','school','IDSchool',[
+    ['6/26-7/10','School year-end break','学年末假期'],
+  ],'reference'),
+  ...holidays2027('JP','public','JPPublic',[
+    ['1/1',"New Year’s Day",'元旦'], ['1/11','Coming of Age Day','成人节'], ['2/11','National Foundation Day','建国纪念日'],
+    ['2/23',"Emperor’s Birthday",'天皇诞辰'], ['3/21-3/22','Vernal Equinox (incl. substitute day)','春分日（含补假）'],
+    ['4/29','Shōwa Day (Golden Week)','昭和日（黄金周）'],
+    ['5/3-5/5','Golden Week public holidays','黄金周公众假期','Constitution Memorial Day, Greenery Day and Children’s Day. Apr 30 is a normal workday.','依次为宪法纪念日、绿之日和儿童节；4月30日正常上班。'],
+    ['7/19','Marine Day','海洋日'], ['8/11','Mountain Day','山之日'], ['9/20','Respect for the Aged Day','敬老日'],
+    ['9/23','Autumnal Equinox Day','秋分日'], ['10/11','Sports Day','体育日'], ['11/3','Culture Day','文化日'],
+    ['11/23','Labour Thanksgiving Day','勤劳感谢日'],
+  ]),
+  ...holidays2027('JP','school','JPSchool',[
+    ['3/26-4/6','Spring break','春假'], ['7/21-8/31','Summer vacation','暑假'],
+    ['12/26-12/31','Winter break (December portion)','寒假（12月部分）','Continues to Jan 7, 2028.','延续至2028年1月7日。'],
+  ],'reference'),
+  ...holidays2027('RU','public','RUPublic',[
+    ['2/21-2/23','Defender of the Fatherland Day break','祖国保卫者日连休','Feb 20 is a working Saturday; the day off moves to Feb 22.','2月20日周六上班，休息日调至2月22日。'],
+    ['3/6-3/8',"International Women’s Day break",'国际妇女节连休'], ['5/1-5/3','Spring and Labour Day break','春天与劳动节连休'],
+    ['5/8-5/10','Victory Day break','胜利日连休'], ['6/12-6/14','Russia Day break','俄罗斯日连休'],
+    ['11/4-11/7','National Unity Day break','民族团结日连休'], ['12/31','Transferred New Year day off','跨年调休日','Day off transferred from Jan 3, 2027.','由2027年1月3日调休而来。'],
+  ]),
+  ...holidays2027('RU','school','RUSchool',[
+    ['2/15-2/21','Extra break for first grade','一年级学生额外假期'], ['3/27-4/4','Spring school break','春假'], ['5/27-8/31','Summer vacation','暑假'],
+  ],'reference'),
+);
+
+const PENDING = [
+  {market:'HK', type:'school', months:[24], category:'Christmas school break', category_zh:'圣诞学校假期', note:'The 2026/27 EDB example does not cover December 2027. The public Christmas break is listed separately; confirm any longer closure with the school.', note_zh:'教育局2026/27示例不覆盖2027年12月。公众假期已单列，更长的学校假期以各校校历为准。'},
+  {market:'KR', type:'school', months:[24], category:'Year-end school break', category_zh:'年末学校假期', note:'Schools set their own dates. The Yongin example starts its next winter break on Jan 1, 2028, so no December school break is inferred.', note_zh:'各校独立排期；龙仁示例的下一次寒假从2028年1月1日开始，不据此推算12月假期。'},
+  {market:'TH', type:'public', months:[17,19], category:'Government-only holiday dates and additional closures', category_zh:'政府机关专属假期及额外补假', note:'The Bank of Thailand list covers financial institutions. The Royal Ploughing Ceremony and any separate Buddhist Lent closures or bridge holidays are not verified here.', note_zh:'泰国央行表适用于金融机构；春耕典礼、另行安排的守夏节假期及额外连休日期未核实。'},
+  {market:'ID', type:'school', months:[14,15], category:'Jakarta Ramadan / Idul Fitri school breaks', category_zh:'雅加达斋月及开斋节学校假期', note:'The school decree defers to government arrangements for these breaks; national public holidays and joint leave are listed separately.', note_zh:'雅加达校历要求按政府另行安排执行。全国公共假期及联合休假已另列。'},
+  {market:'ID', type:'school', months:[24], category:'Jakarta semester 1 break (2027/28)', category_zh:'雅加达2027/28学年第一学期假期', note:'The 2026/27 Jakarta decree only covers through the end-of-year break in July 2027. The December school break could not be verified.', note_zh:'已核实的雅加达2026/27学年文件仅覆盖至2027年7月的学年末假期；12月学校假期未核实。'},
+  {market:'RU', type:'school', months:[22,23,24], category:'Autumn and winter school breaks (2027/28)', category_zh:'2027/28学年秋假及寒假', note:'The available federal recommendation covers 2026/27 only. Actual dates are set by schools, and the 2027/28 reference dates have not been verified.', note_zh:'已核实的教育部建议仅覆盖2026/27学年；各校可调整，2027/28学年参考日期暂未核实。'},
+];
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let lang = 'en';
+let selMkts = new Set(MARKETS.map(m=>m.id));
+let selMons = new Set(MONTHS);
+let schoolOnly = false;
+
+// ═══════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════
+const dn = (m,d) => m*100+d;
+
+function t(k){ return TRANS[lang][k]; }
+function hname(h){ return lang==='zh' ? (h.name_zh||h.name) : h.name; }
+function mname(m){ return lang==='zh' ? m.name_zh : m.name; }
+
+function holidayRanges(h){ return h.ranges||[[h.start,h.end]]; }
+
+function overlapsWeek([start,end], wk){
+  return dn(...start)<=dn(wk.month,wk.e) && dn(...end)>=dn(wk.month,wk.s);
+}
+
+function durCat(days){
+  if(days<=3)  return '1';
+  if(days<=7)  return '4';
+  if(days<=14) return '7';
+  return '14';
+}
+
+function fmtDate(s,e){
+  const abbr = t('monthsAbbr');
+  if(s[0]===e[0]&&s[1]===e[1]) return `${abbr[s[0]]} ${s[1]}`;
+  if(s[0]===e[0]) return `${abbr[s[0]]} ${s[1]}–${e[1]}`;
+  return `${abbr[s[0]]} ${s[1]} – ${abbr[e[0]]} ${e[1]}`;
+}
+
+function holidayDates(h){
+  return holidayRanges(h).map(([start,end])=>fmtDate(start,end)).join(lang==='zh'?'、':'; ');
+}
+
+function holidayType(h){ return t(h.type==='school'?'schType':h.type==='both'?'bothType':'pubType'); }
+
+function getMkt(id){ return MARKETS.find(m=>m.id===id); }
+
+function firstVisibleMonth(h){
+  const ranges=holidayRanges(h);
+  return MONTHS.find(m=>selMons.has(m) && ranges.some(([start,end])=>m>=start[0] && m<=end[0]));
+}
+
+function holidayNote(h){ return (lang==='zh' ? (h.note_zh||h.note) : h.note) || ''; }
+
+function escapeText(value){
+  return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Reserve the full visible span of the longest holiday first; never split a bar to add another label.
+function buildTimelineBlocks(mktId, visWeeks){
+  const utc=([m,d])=>Date.UTC(2026,m-1,d);
+  const candidates=HOLIDAYS.filter(h=>h.market===mktId && (!schoolOnly || h.type!=='public'))
+    .flatMap(hol=>holidayRanges(hol).map(range=>({hol,range,
+      start:visWeeks.findIndex(w=>overlapsWeek(range,w)),
+      end:visWeeks.findLastIndex(w=>overlapsWeek(range,w)),
+      days:1+(utc(range[1])-utc(range[0]))/86400000,
+    })))
+    .filter(block=>block.start>=0)
+    .sort((a,b)=>b.days-a.days || Number(a.hol.type==='public')-Number(b.hol.type==='public') || dn(...a.range[0])-dn(...b.range[0]));
+  const blocks=[], shown=new Set();
+  candidates.forEach(block=>{
+    if(shown.has(block.hol) || blocks.some(b=>b.start<=block.end && block.start<=b.end)) return;
+    blocks.push(block);
+    shown.add(block.hol);
+  });
+  return blocks.sort((a,b)=>a.start-b.start);
+}
+
+// ═══════════════════════════════════════════════
+//  LANG TOGGLE
+// ═══════════════════════════════════════════════
+function toggleLang(){
+  lang = lang==='en' ? 'zh' : 'en';
+  document.getElementById('lang-btn').textContent = lang==='en' ? '中文' : 'English';
+  document.documentElement.lang = lang;
+  document.title = t('pageTitle');
+  updateStaticUI();
+  render();
+}
+
+function updateStaticUI(){
+  document.getElementById('hdr-badge').textContent  = t('badge');
+  document.getElementById('hdr-title').innerHTML    = t('title');
+  document.getElementById('hdr-sub').textContent    = t('subtitle');
+  document.getElementById('hdr-update').textContent = t('updated');
+  document.getElementById('lbl-mkt').textContent    = t('lblMkt');
+  document.getElementById('lbl-mon').textContent    = t('lblMon');
+  document.getElementById('lbl-sch-tog').textContent= t('schTog');
+  document.getElementById('lbl-dur').textContent    = t('lblDur');
+  document.getElementById('leg-d1').textContent     = t('legD1');
+  document.getElementById('leg-d4').textContent     = t('legD4');
+  document.getElementById('leg-d7').textContent     = t('legD7');
+  document.getElementById('leg-d14').textContent    = t('legD14');
+  document.getElementById('leg-sch').textContent    = t('legSch');
+  document.getElementById('leg-pub').textContent    = t('legPub');
+  document.getElementById('hint-scroll').textContent= t('hintScroll');
+  document.getElementById('hint-filter').textContent= t('hintFilter');
+  updateChipLabels();
+}
+
+function updateChipLabels(){
+  document.getElementById('chip-all-mkt').textContent = t('allMkt');
+  document.getElementById('chip-all-mon').textContent = t('allYear');
+  document.querySelectorAll('#mkt-chips .chip:not(.chip-reset)').forEach(b=>{
+    const mkt = getMkt(b.dataset.id);
+    b.innerHTML = `${mkt.flag} ${mname(mkt)}`;
+  });
+  document.querySelectorAll('#mon-chips [data-mon]').forEach(b=>{
+    b.textContent = t('monthsAbbr')[Number(b.dataset.mon)];
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  INIT CHIPS
+// ═══════════════════════════════════════════════
+function initChips(){
+  const mc=document.getElementById('mkt-chips');
+  MARKETS.forEach(m=>{
+    const b=document.createElement('button');
+    b.className='chip on';
+    b.dataset.id=m.id;
+    b.style.background=m.color;
+    b.innerHTML=`${m.flag} ${m.name}`;
+    b.onclick=()=>toggleMkt(m.id,b,m.color);
+    mc.appendChild(b);
+  });
+  const mnc=document.getElementById('mon-chips');
+  [2026,2027].forEach(year=>{
+    const b=document.createElement('button');
+    b.className='chip chip-reset';
+    b.dataset.year=year;
+    b.textContent=year;
+    b.onclick=()=>resetMonths(year);
+    mnc.appendChild(b);
+  });
+  for(const i of MONTHS){
+    const b=document.createElement('button');
+    b.className='chip on';
+    b.dataset.mon=i;
+    b.style.background='#7C3AED';
+    b.innerHTML=TRANS.en.monthsAbbr[i];
+    b.onclick=()=>toggleMon(i);
+    mnc.appendChild(b);
+  }
+  document.getElementById('sch-tog').addEventListener('change',function(){
+    schoolOnly=this.checked; render();
+  });
+}
+
+function resetMarkets(){
+  selMkts=new Set(MARKETS.map(m=>m.id));
+  document.querySelectorAll('#mkt-chips .chip:not(.chip-reset)').forEach(b=>{
+    const m=getMkt(b.dataset.id);
+    b.classList.add('on'); b.style.background=m.color; b.style.color='#fff';
+  });
+  render();
+}
+function yearOfMonth(m){ return 2026+Math.floor((m-1)/12); }
+
+function syncMonthChips(){
+  document.querySelectorAll('#mon-chips [data-mon]').forEach(b=>{
+    const on=selMons.has(Number(b.dataset.mon));
+    b.classList.toggle('on',on);
+    b.style.background=on?'#7C3AED':'';
+    b.style.color='';
+    b.setAttribute('aria-pressed',on);
+  });
+  document.querySelectorAll('#mon-chips [data-year]').forEach(b=>{
+    const active=selMons.size===12 && [...selMons].every(m=>yearOfMonth(m)===Number(b.dataset.year));
+    b.classList.toggle('on',active);
+    b.setAttribute('aria-pressed',active);
+  });
+  const all=document.getElementById('chip-all-mon');
+  all.classList.toggle('on',selMons.size===MONTHS.length);
+  all.setAttribute('aria-pressed',selMons.size===MONTHS.length);
+}
+
+function resetMonths(year){
+  selMons=new Set(MONTHS.filter(m=>!year || yearOfMonth(m)===year));
+  syncMonthChips();
+  render();
+}
+function toggleMkt(id,btn,color){
+  if(selMkts.has(id)){
+    if(selMkts.size===1) return;
+    selMkts.delete(id);
+    btn.classList.remove('on'); btn.style.background='#F1F5F9'; btn.style.color='#64748B';
+  } else {
+    selMkts.add(id);
+    btn.classList.add('on'); btn.style.background=color; btn.style.color='#fff';
+  }
+  render();
+}
+function toggleMon(m){
+  if(selMons.has(m)){
+    if(selMons.size===1) return;
+    selMons.delete(m);
+  } else {
+    selMons.add(m);
+  }
+  syncMonthChips();
+  render();
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER TIMELINE
+// ═══════════════════════════════════════════════
+function renderTimeline(){
+  const visWeeks = WEEKS.filter(w=>selMons.has(w.month));
+  const visMkts  = MARKETS.filter(m=>selMkts.has(m.id));
+  const tbl = document.getElementById('tl-table');
+
+  if(!visWeeks.length || !visMkts.length){
+    tbl.innerHTML=`<tr><td style="padding:20px;color:#9CA3AF;text-align:center">${t('noData')}</td></tr>`;
+    return;
+  }
+
+  const monArr = t('months');
+  const monAbbr = t('monthsAbbr');
+  const wkLabel = t('wkLabel');
+
+  // Build month groups for header
+  const monGroups=[];
+  let lastM=null;
+  visWeeks.forEach(w=>{
+    if(w.month!==lastM){ monGroups.push({month:w.month,count:1}); lastM=w.month; }
+    else monGroups[monGroups.length-1].count++;
+  });
+
+  let html='<thead>';
+
+  // Row 1: Month headers
+  html+=`<tr><th class="th-corner"></th>`;
+  monGroups.forEach((g,i)=>{
+    const cls=i%2===0?'th-month':'th-month alt';
+    html+=`<th colspan="${g.count}" class="${cls}">${monArr[g.month]}</th>`;
+  });
+  html+='</tr>';
+
+  // Row 2: Week headers
+  html+=`<tr><th class="th-corner-wk" style="padding:4px 10px;font-size:10px;font-weight:700;color:#4C1D95;text-align:center">${t('mktCorner')}</th>`;
+  visWeeks.forEach(w=>{
+    html+=`<th class="th-week">${monAbbr[w.month]} ${wkLabel}${w.wk}<div class="wk-dates">${(w.month-1)%12+1}.${w.s}–${(w.month-1)%12+1}.${w.e}</div></th>`;
+  });
+  html+='</tr></thead><tbody>';
+
+  const emptyWeek='<td class="td-empty">·</td>';
+  visMkts.forEach(mkt=>{
+    html+=`<tr><th class="td-market" scope="row">${mkt.flag} ${mname(mkt)}</th>`;
+    let col=0;
+    buildTimelineBlocks(mkt.id,visWeeks).forEach(({hol:h,range,start,end,days})=>{
+      html+=emptyWeek.repeat(start-col);
+      const color=`${h.type==='public'?'pub':'sch'}-d${durCat(days)}`;
+      const dates=fmtDate(...range);
+      const title=[hname(h),dates,holidayType(h),h.status?t(h.status):'',holidayNote(h)].filter(Boolean).join(' | ');
+      html+=`<td class="td-hol ${color}" colspan="${end-start+1}" title="${escapeText(title)}">
+        <div class="hol-name">${escapeText(hname(h))}</div>
+        <div class="hol-badge">${escapeText(dates)}</div>
+      </td>`;
+      col=end+1;
+    });
+    html+=emptyWeek.repeat(visWeeks.length-col);
+    html+='</tr>';
+  });
+  tbl.innerHTML=html+'</tbody>';
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER CARDS
+// ═══════════════════════════════════════════════
+function renderCards(){
+  const filtered=HOLIDAYS.filter(h=>{
+    if(!selMkts.has(h.market)) return false;
+    if(!firstVisibleMonth(h)) return false;
+    if(schoolOnly && h.type==='public') return false;
+    return true;
+  }).sort((a,b)=>{
+    if(a.start[0]!==b.start[0]) return a.start[0]-b.start[0];
+    if(a.start[1]!==b.start[1]) return a.start[1]-b.start[1];
+    return MARKETS.findIndex(m=>m.id===a.market)-MARKETS.findIndex(m=>m.id===b.market);
+  });
+
+  const sec=document.getElementById('cards-section');
+  if(!filtered.length){
+    sec.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><p>${t('noHoliday')}</p></div>`;
+    return;
+  }
+
+  const monArr = t('months');
+  const durMap = t('dur');
+
+  const byMon={};
+  filtered.forEach(h=>{ const m=firstVisibleMonth(h); if(!byMon[m])byMon[m]=[]; byMon[m].push(h); });
+
+  let html='';
+  Object.keys(byMon).sort((a,b)=>a-b).forEach(mon=>{
+    const items=byMon[mon];
+    const schoolCnt=items.filter(h=>h.type!=='public').length;
+    html+=`<div class="panel">
+      <div class="sec-title">📅 ${monArr[mon]}
+        <span class="count-pill">${items.length} ${t('holidays')}</span>
+        ${schoolCnt?`<span class="count-pill" style="background:#DBEAFE;color:#1D4ED8">${schoolCnt} ${t('school')}</span>`:''}
+      </div>
+      <div class="cards-grid">`;
+    items.forEach(h=>{
+      const mkt=getMkt(h.market);
+      const dc=durCat(h.days);
+      const tCls=h.type==='school'?'ct-sch':h.type==='both'?'ct-both':'ct-pub';
+      const note=holidayNote(h);
+      const sources=(h.sources||(h.source?[h.source]:[])).map(key=>SOURCES[key]);
+      html+=`<div class="card" style="border-left-color:${mkt.color}">
+        <div class="card-top">
+          <div class="mkt-tag"><span class="mkt-flag">${mkt.flag}</span><span class="mkt-nm">${mname(mkt)}</span></div>
+          <div class="dur-chip dc-${dc}">${h.days}d · ${durMap[dc]}</div>
+        </div>
+        <div class="card-name">${escapeText(hname(h))}</div>
+        <div class="card-date">📅 ${holidayDates(h)}</div>
+        ${note?`<div class="card-note">ℹ️ ${escapeText(note)}</div>`:''}
+        ${h.source==='MYSchool'?`<div class="card-note">${t('groupB')}</div>`:''}
+        ${sources.map(source=>`<div class="card-note"><a href="${escapeText(source[2])}" target="_blank" rel="noopener noreferrer">${escapeText(source[lang==='zh'?1:0])}</a></div>`).join('')}
+        <span class="card-type ${tCls}">${holidayType(h)}</span>
+        ${h.status?`<span class="card-type ct-status">${t(h.status)}</span>`:''}
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+
+  sec.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER PENDING (not yet officially published)
+// ═══════════════════════════════════════════════
+function renderPending(){
+  const sec=document.getElementById('pending-section');
+  const filtered=PENDING.filter(p=>selMkts.has(p.market) && p.months.some(m=>selMons.has(m)) && (!schoolOnly || p.type==='school'));
+  if(!filtered.length){ sec.innerHTML=''; return; }
+
+  let html=`<div class="panel">
+    <div class="sec-title">${t('pendingTitle')}
+      <span class="count-pill" style="background:#FDE68A;color:#92400E">${filtered.length}</span>
+    </div>
+    <div style="font-size:12px;color:#9CA3AF;margin:-4px 0 12px;line-height:1.5;">${t('pendingDesc')}</div>
+    <div class="cards-grid">`;
+  filtered.forEach(p=>{
+    const mkt=getMkt(p.market);
+    const cat = lang==='zh' ? (p.category_zh||p.category) : p.category;
+    html+=`<div class="pending-card">
+      <div class="card-top">
+        <div class="mkt-tag"><span class="mkt-flag">${mkt.flag}</span><span class="mkt-nm">${mname(mkt)}</span></div>
+      </div>
+      <div class="card-name">${cat}</div>
+      <div class="card-note">ℹ️ ${escapeText(holidayNote(p))}</div>
+      <span class="pending-badge">${t('pendingBadge')}</span>
+    </div>`;
+  });
+  html+='</div></div>';
+  sec.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════
+//  MAIN RENDER
+// ═══════════════════════════════════════════════
+function render(){
+  renderTimeline();
+  renderCards();
+  renderPending();
+}
+
+// ── BOOT ──
+initChips();
+updateStaticUI();
+syncMonthChips();
+render();
+</script>
+</body>
+</html>
